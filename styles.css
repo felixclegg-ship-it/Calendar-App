@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  width: 283px;
+  height: 330px;
+  user-select: none;
+  -webkit-app-region: drag;
+  border-radius: 20px;
+  background: transparent;
+
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 283px;
+    height: 300px;
+    padding: 1rem 1.0625rem;
+
+
+    background-image: url("assets/outer-frame-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.95;
+}
+
+button,
+input,
+textarea,
+select {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+}
+
+.title {
+    display: flex;
+    width: 157px;
+    aspect-ratio: 157/27;
+    position: absolute;
+    top: 1.295rem;
+    left: 0.865rem;
+    padding: 0.25rem 0.625rem;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 6.25rem;
+    border: 1px solid #C079FF;
+    background: rgb(207, 189, 253);
+
+    color: var(--white, #FFF);
+
+    font-family: Pixeboy;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.msg {
+    display: flex;
+    width: 260px;
+    height: 27px;
+    position: absolute;
+    bottom: 4.165rem;
+    left: 0.765rem;
+    padding: 0.25rem 0.625rem;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 6.25rem;
+    border: 1px solid #C079FF;
+    background: rgb(207, 189, 253);
+
+    color: var(--white, #FFF);
+
+    font-family: Pixeboy;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.event {
+    display: flex;
+    width: 260px;
+    height: 27px;
+    position: absolute;
+    bottom: 2.365rem;
+    left: 0.765rem;
+    padding: 0.25rem 0.625rem;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 6.25rem;
+    border: 1px solid #C079FF;
+    background: rgb(207, 189, 253);
+
+    color: var(--white, #FFF);
+
+    font-family: Pixeboy;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    overflow: hidden;
+}
+
+.event.scrolling {
+    justify-content: flex-start;
+}
+
+.event-text {
+    display: inline-block;
+    white-space: nowrap;
+    will-change: transform;
+}
+
+.event-text.scrolling {
+    animation: event-scroll 7s linear infinite;
+}
+
+@keyframes event-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    42.857% {
+        transform: translateX(var(--scroll-offset));
+    }
+    100% {
+        transform: translateX(var(--scroll-offset));
+    }
+}
+
+#calendar { 
+    display: flex;
+    width: 11.25rem;
+    height: 10.0625rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    background-image: url("assets/inner-frame-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    }
+
+#day {
+    color: #FFF;
+    text-align: center;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: var(--mid-purple, #cfbdfd);
+    font-family: Pixeboy;
+    font-size: 8.7rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.25rem; 
+    letter-spacing: 0.45rem;
+
+    display: flex;
+    width: 11.25rem;
+    height: 4.4375rem;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+#month {
+
+    color: #FFF;
+    text-align: center;
+    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-color: var(--mid-purple, #cfbdfd);
+    font-family: Pixeboy;
+    font-size: 2.2rem;
+    font-style: normal;
+    font-weight: 450;
+    line-height: 1.25rem; 
+    letter-spacing: 0.3rem;
+
+    width: 8.125rem;
+
+}
+
+#eventButton { /* OPENS THE EVENTS POPUP WOOOOOOOOOOOOOOO */
+    width: 2.3rem;
+    height: 2.3rem;
+    position: absolute;
+    top: 1.0625rem;
+    right: 3.6625rem;
+    background: rgba(114, 241, 64, 0.897);
+    font-size: 1.6rem;
+    color: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #C079FF;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+}
+
+#eventButton:hover {
+    background: rgba(210, 164, 255, 0.40);
+}
+
+#exitButton { /* CLOSES THE APP :( */
+    width: 2.3rem;
+    height: 2.3rem;
+    position: absolute;
+    top: 1.0625rem;
+    right: 0.8625rem;
+    background: rgba(255, 62, 62, 0.897);
+    font-size: 1.6rem;
+    color: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #C079FF;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+}
+
+#exitButton.hover {
+    background: rgba(210, 164, 255, 0.40);
+}
